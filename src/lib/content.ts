@@ -279,7 +279,7 @@ I was lucky enough to have Dr. Cuyler Warnock’s section for 1554. He’s the b
 
 - I sign up for so many workshops and learn to do cool things!
 - I’ve met awesome PI friends that have taught me a lot!
-- I’ve always wanted to be a PI! However, my application essays kinda sucked 😂`
+- I’ve always wanted to be a PI, and my dream finally came true this semester!! I will be starting as a PI next semester (Spring 2027)!!!`
     },
     {
       title: 'Professional Development',
@@ -395,11 +395,14 @@ I never could have imagined belonging at the APEC Micromouse competition, but th
       content: `# Parodipi
 ![Parodi Pi Creature](/Parodi_Pi%20creature.png)
 
+This was our project for Hacklytics, a data-science themed hackathon we did in Feb. 2026.
+Built together with Brian and Shrikar.
+
 ## Overview
 
 (I'm just copying this from Devpost: https://devpost.com/software/parodipi).
+The demo might not work since the API keys might have expired!
 
-Built together with Brian and Shrikar
 
 ## Inspiration
 What if after a lecture about Hessian Matrices or eigenvalues, your professor starts singing your favorite karaoke song -- but the lyrics are actually about the math concepts!
@@ -488,7 +491,8 @@ I was surprised to get *Best Demo* for the section! Very motivating for me to co
 When I watched star wars when I was 9, I wanted above all else to become a hero in the story.
 Now, 8 years later, I have the AI tools at my disposal to be such a person! That’s why I built this agentic workflow to tell an adventure about me (at least, the version of me with a lightsaber, even though it’s just in my imagination.)
 
-So let’s hop right in the demo: https://hero-imagined.onrender.com
+Demo: https://hero-imagined.onrender.com
+(❗️ Might not work, since the API keys have probably expired)
 
 Now. Is this going to replace creative writing?
 Short answer, no. I’ve done creative writing myself, and this sucks.
@@ -527,6 +531,8 @@ Github: https://github.com/ccc-0731/hero_imagined
       type: 'project' as const,
       image: '/eigenPi_confused.png',
       content: `# DaleDB
+      
+This was a 1332 class "project" that we had to do. There's nothing super cool about it, but I put this as a placeholder project when I first began designing my personal website in March 2026 (Spring break!). Now it's just here 😄
 
 ## Overview
 
