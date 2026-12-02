@@ -71,7 +71,7 @@ export default function EcePortfolioPage() {
 
           <section id="discovery-project" className="ece-card relative isolate scroll-mt-24 overflow-hidden">
             <Image src={publicFile('/zuko_documentation/reflow/robot.jpg')} alt="" fill className="pointer-events-none -z-10 object-cover opacity-20" />
-            <Link href="/projects/zuko-v1" className="inline-block hover:text-primary">
+            <Link href="/projects/zuko-v1-brief" className="inline-block hover:text-primary">
               <h2 className="text-3xl font-bold underline decoration-primary/25 underline-offset-4">Discovery Project</h2>
             </Link>
           </section>

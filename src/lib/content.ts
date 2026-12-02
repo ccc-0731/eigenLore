@@ -1,3 +1,4 @@
+import { zukoBriefContent } from './zukoBrief'
 import { zukoContent, zukoFilesContent } from './zuko'
 
 export interface ContentItem {
@@ -354,6 +355,15 @@ I started out just as one of the 24 million viewers of this veritasium video. (h
 I never could have imagined belonging at the APEC Micromouse competition, but there I was, someone that used to be just a kid among the 24 million viewers of a veritasium video about it. Curiosity led me to begin making micromouse at GT and I ended up as engineer behind the robot’s entire PCB. To me, it was my first PCB, after iterations of asking mentors “will this blow up” and routing late into the nights. Aside from the technical skills, I often look back on how curiosity and a passion to learn brought me to places I never imagined.
 (Copied from hackgt13 application! I’ll write more about it later.)
 `
+    },
+    {
+      title: 'Zuko V1',
+      description: '',
+      date: '2026 Fall',
+      slug: 'zuko-v1-brief',
+      type: 'project' as const,
+      unlisted: true,
+      content: zukoBriefContent
     },
     {
       title: 'Zuko V1',

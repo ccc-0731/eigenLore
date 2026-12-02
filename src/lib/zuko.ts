@@ -1,9 +1,9 @@
 import { publicFile } from './site'
 
-const photo = (folder: string, file: string, caption: string) =>
-  `<figure class="zuko-photo"><img src="/zuko_documentation/${folder}/${encodeURIComponent(file)}" alt="${caption}" loading="lazy" /><figcaption>${caption}</figcaption></figure>`
+export const photo = (folder: string, file: string, caption: string) =>
+  `<figure class="zuko-photo"><img src="/zuko_documentation/${folder}/${encodeURIComponent(file)}" alt="${caption}" loading="lazy" />${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
 
-const video = (id: string, title: string) =>
+export const video = (id: string, title: string) =>
   `<iframe class="zuko-video" src="https://www.youtube.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
 
 export const zukoFilesContent = `
@@ -32,6 +32,39 @@ I went over most of the schematic but the screen recording apparently froze befo
 ${video('WQ5MDKXryGE', 'Zuko summer design review')}
 
 [Assembling Zuko, Fall 2026](/projects/zuko-v1)
+`
+
+export const zukoSchematic = `<iframe class="zuko-pdf" src="${publicFile('/zuko_documentation/zuko_schematic.pdf')}" title="Zuko schematic PDF" loading="lazy"></iframe>`
+
+export const zukoProgress = `
+
+### Nov 9 - Fixing the buck converter (W12.1)
+
+${photo('Nov 9 fixing buck converters', 'fixed converter.jpg', '')}
+
+I blew hot air at the buck converter, poked it with some tweezers, and then it decided to work.
+
+${photo('Nov 9 fixing buck converters', 'battery connected.jpg', '')}
+
+I also desoldered to flip the orientation of the battery connector.
+
+${photo('Nov 9 fixing buck converters', 'usb falling off.jpg', '')}
+
+Just when I thought I got everything working and ready for plugging into a computer, the USB connector fell off again when I tried to plug it in. (RIP connector 💀)
+
+### Nov 13 - Soldering the USB connector (W12.5)
+
+It all works (finally)
+
+It’s programmable! I made it the buzzer to buzz fire nation notes.
+
+${photo('Nov 13 Programming', 'leds working.png', '')}
+
+<video class="zuko-video" controls preload="metadata" src="${publicFile('/zuko_documentation/Nov 13 Programming/fire nation.mp4')}"></video>
+
+Also, only one of my neopixels worked because I thought VSS was 5V and VDD was GND (It's the other way around!!!).
+
+${zukoSchematic}
 `
 
 const zukoIntro = `
@@ -132,8 +165,12 @@ ${photo('testing', 'indicator LEDs working.png', 'Indicator LEDs working')}
 
 After some other testing, I realized that my switch doesn’t work in that the robot is just ON when the battery is plugged in. When the battery is not connected, I used the digital multimeter CONT (continuity) function to test the switch positions, and the two terminals close to the battery measure about 100 ohms when the switch is inactive and are connected when the switch is active, so I don’t think there’s anything wrong with the switch either. From the 3D preview and the silkscreen/footprints, my MOSFET also seems to be soldered in the right way. So what is the problem?!!!
 
-- [TODO]: I’ll check the battery circuit and the MOSFET threshold voltages and the resistor values, and really actually learn how the battery turn-on circuit works.
-- [TODO]: Debug the switch.
+- &#91;TODO&#93;(Done): I’ll check the battery circuit and the MOSFET threshold voltages and the resistor values, and really actually learn how the battery turn-on circuit works.
+- &#91;TODO&#93;(Done): Debug the switch.
+
+My switch doesn’t work. The robot is just ON when the battery is plugged in. I checked switch and soldering orientations, but nothing seemed to be the problem. The circuit appears to be correct… Until a week later Aiden spotted that I grounded the gate of my P-FET 😅
+
+${zukoSchematic}
 
 🎉 My 3.3V rail works! The voltage reading between the 3.3V pads and the GND pads is around 3.23V.
 
@@ -148,7 +185,7 @@ ${photo('testing', '3.3V works.png', 'The 3.3V rail measures about 3.23V')}
 ${photo('testing', '5V only 2.4V.png', 'The 5V rail only measures 2.4V')}
 </div>
 
-- [TODO]: I will try desoldering and resoldering U5 again.
+- &#91;TODO&#93;(Done): I will try desoldering and resoldering U5 again.
 
 
 ### Nov 5 (W11.4)
@@ -156,6 +193,8 @@ ${photo('testing', '5V only 2.4V.png', 'The 5V rail only measures 2.4V')}
 Update: The top half of the inductor for the 5V buck converter circuit just fell off the board ?!!!
 
 Anyways, resoldering… Next Monday perhaps.
+
+${zukoProgress}
 `
 
 const zukoSkills = `
@@ -167,18 +206,17 @@ const zukoSkills = `
 `
 
 const zukoNext = `
-## What’s next for Zuko
+## Next steps
 
-Resoldering the USB-C back on 💀
-
-Then, it will finally be time for programming and testing!!
+- CAD and 3d printing the IR mounts and the motor brackets!
+- Programming lots of firmware…
 `
 
 // Keep each major section independently renderable as a card.
 export const zukoSections = [
   { id: 'intro', content: zukoIntro },
   { id: 'timeline', content: zukoTimeline },
-  { id: 'skills', content: zukoSkills },
   { id: 'whats-next', content: zukoNext },
+  { id: 'skills', content: zukoSkills },
 ]
 export const zukoContent = zukoSections.map(section => section.content).join('\n\n')
