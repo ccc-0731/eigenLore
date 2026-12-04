@@ -1,7 +1,7 @@
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import ContentCard from '@/components/ContentCard'
-import { getContentByType } from '@/lib/content'
+import Navbar from '@/components/site/Navbar'
+import Footer from '@/components/site/Footer'
+import ContentCard from '@/components/content/ContentCard'
+import { getContentByType } from '@/content'
 
 export default function ProjectsPage() {
   const projects = getContentByType('project')

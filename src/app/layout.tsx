@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Caveat_Brush, Nunito_Sans } from 'next/font/google'
 import './globals.css'
-import { NerdModeProvider } from '@/lib/NerdModeContext'
+import { NerdModeProvider } from '@/components/site/NerdModeContext'
 import { publicFile } from '@/lib/site'
 
 const bodyFont = Nunito_Sans({

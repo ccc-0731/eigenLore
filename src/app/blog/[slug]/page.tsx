@@ -1,30 +1,10 @@
-import ContentPageTemplate from '@/components/ContentPageTemplate'
-import { contentCollections, getContentBySlug } from '@/lib/content'
-import { notFound } from 'next/navigation'
-import EcePortfolioPage from '@/components/EcePortfolioPage'
+import EntryPage from '@/components/content/EntryPage'
+import { getStaticParams } from '@/content'
 
-interface BlogPostPageProps {
-  params: {
-    slug: string
-  }
+export function generateStaticParams() {
+  return getStaticParams('blog')
 }
 
-export async function generateStaticParams() {
-  return contentCollections.blog.map((post) => ({
-    slug: post.slug,
-  }))
-}
-
-export default function BlogPostPage({ params }: BlogPostPageProps) {
-  const content = getContentBySlug(params.slug)
-
-  if (!content || content.type !== 'blog') {
-    notFound()
-  }
-
-  if (content.slug === 'ece1100') {
-    return <EcePortfolioPage />
-  }
-
-  return <ContentPageTemplate content={content} />
+export default function BlogPostPage({ params }: { params: { slug: string } }) {
+  return <EntryPage type="blog" slug={params.slug} />
 }

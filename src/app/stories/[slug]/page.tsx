@@ -1,26 +1,10 @@
-import ContentPageTemplate from '@/components/ContentPageTemplate'
-import { getContentBySlug, getContentByType } from '@/lib/content'
-import { notFound } from 'next/navigation'
+import EntryPage from '@/components/content/EntryPage'
+import { getStaticParams } from '@/content'
 
-interface StoryPageProps {
-  params: {
-    slug: string
-  }
+export function generateStaticParams() {
+  return getStaticParams('story')
 }
 
-export async function generateStaticParams() {
-  const stories = getContentByType('story')
-  return stories.map((story) => ({
-    slug: story.slug,
-  }))
-}
-
-export default function StoryPage({ params }: StoryPageProps) {
-  const content = getContentBySlug(params.slug)
-
-  if (!content || content.type !== 'story') {
-    notFound()
-  }
-
-  return <ContentPageTemplate content={content} />
+export default function StoryPage({ params }: { params: { slug: string } }) {
+  return <EntryPage type="story" slug={params.slug} />
 }

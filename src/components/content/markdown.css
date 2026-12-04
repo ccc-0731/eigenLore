@@ -1,0 +1,82 @@
+@layer components {
+  .tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted #F6B26B;
+    cursor: help;
+  }
+
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Markdown styles - Notion-like */
+  .markdown-content {
+    @apply text-foreground leading-relaxed;
+  }
+  .markdown-content h1 {
+    @apply text-3xl font-bold mb-4 mt-8;
+  }
+  .markdown-content h2 {
+    @apply text-2xl font-semibold mb-3 mt-6;
+  }
+  .markdown-content h3 {
+    @apply text-xl font-semibold mb-2 mt-4;
+  }
+  .markdown-content p {
+    @apply mb-4;
+  }
+  .markdown-content a {
+    @apply font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+  .markdown-content img {
+    @apply my-8 rounded-3xl shadow-lg;
+  }
+  .markdown-content ul, .markdown-content ol {
+    @apply mb-4 pl-6;
+  }
+  .markdown-content ul {
+    @apply list-disc;
+  }
+  .markdown-content ul ul {
+    list-style-type: circle;
+  }
+  .markdown-content li {
+    @apply mb-1;
+  }
+  .markdown-content blockquote {
+    @apply border-l-4 border-muted pl-4 italic mb-4;
+  }
+  .markdown-content code {
+    @apply bg-muted px-1 py-0.5 rounded text-sm;
+  }
+  .markdown-content pre {
+    @apply bg-muted p-4 rounded mb-4 overflow-x-auto;
+  }
+  .markdown-content pre code {
+    @apply bg-transparent p-0;
+  }
+  .markdown-content .katex {
+    @apply text-foreground;
+  }
+}

@@ -1,9 +1,9 @@
-import Navbar from '@/components/Navbar'
-import Hero from '@/components/Hero'
-import Footer from '@/components/Footer'
-import ContentCard from '@/components/ContentCard'
-import About from '@/components/About'
-import { getTopItems } from '@/lib/content'
+import Navbar from '@/components/site/Navbar'
+import Hero from '@/components/home/Hero'
+import Footer from '@/components/site/Footer'
+import ContentCard from '@/components/content/ContentCard'
+import About from '@/components/home/About'
+import { getTopItems } from '@/content'
 import Link from 'next/link'
 
 export default function Home() {

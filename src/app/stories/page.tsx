@@ -1,8 +1,8 @@
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import ContentCard from '@/components/ContentCard'
-import { getContentByType } from '@/lib/content'
-import RandomStoryBackground from '@/components/RandomStoryBackground'
+import Navbar from '@/components/site/Navbar'
+import Footer from '@/components/site/Footer'
+import ContentCard from '@/components/content/ContentCard'
+import { getContentByType } from '@/content'
+import RandomStoryBackground from './RandomStoryBackground'
 
 export default function Stories() {
   const stories = getContentByType('story')

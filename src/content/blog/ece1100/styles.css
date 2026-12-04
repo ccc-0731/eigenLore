@@ -1,0 +1,31 @@
+@layer components {
+  .ece-toc-link,
+  .ece-inline-link {
+    @apply text-foreground underline decoration-primary/30 underline-offset-4 transition-all;
+  }
+
+  .ece-toc-link:hover,
+  .ece-inline-link:hover {
+    @apply translate-x-1 text-primary decoration-primary;
+  }
+
+  .ece-highlight-link {
+    @apply rounded-md bg-accent/25 px-1.5 py-0.5 font-semibold text-foreground transition-colors hover:bg-accent/45;
+  }
+
+  .ece-secret-link {
+    color: transparent;
+    border-bottom: 1px dotted transparent;
+    transition: color 220ms ease, border-color 220ms ease;
+  }
+
+  .ece-secret-link:hover,
+  .ece-secret-link:focus-visible {
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+}
+
+.ece-card {
+  @apply rounded-[2.5rem] border border-white/80 bg-white/90 p-7 shadow-xl shadow-slate-900/5 sm:p-12;
+}

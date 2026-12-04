@@ -1,13 +1,11 @@
-import Image from 'next/image'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import { publicFile } from '@/lib/site'
+import PortraitCollage from '@/components/about/PortraitCollage'
+import { resumeUrl } from '@/components/about/resume'
+import Navbar from '@/components/site/Navbar'
+import Footer from '@/components/site/Footer'
 import { Download, ExternalLink } from 'lucide-react'
-import AboutCopy from '@/components/AboutCopy'
+import AboutCopy from '@/components/about/AboutCopy'
 
 export default function AboutPage() {
-  const resumeUrl = encodeURI(publicFile('/Panda Resume 26.10.28.pdf'))
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -33,14 +31,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto h-[25rem] w-full max-w-sm lg:sticky lg:top-28">
-              <div className="about-photo about-photo-circle absolute right-0 top-0 h-64 w-64 rotate-3">
-                <Image src={publicFile('/erhai.JPG')} alt="Panda by Erhai Lake" fill priority className="object-cover" />
-              </div>
-              <div className="about-photo-golden absolute bottom-2 left-0 h-48 w-[19.4rem] -rotate-3">
-                <Image src={publicFile('/discGolf.JPG')} alt="Panda playing disc golf" fill priority className="object-cover" />
-              </div>
-            </div>
+            <PortraitCollage className="relative mx-auto h-[25rem] w-full max-w-sm lg:sticky lg:top-28" />
           </div>
         </section>
 
