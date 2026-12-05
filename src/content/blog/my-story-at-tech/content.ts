@@ -3,6 +3,7 @@ import type { ContentItem } from '@/content/types'
 export default {
   title: 'My Story at Tech So Far',
   description: '',
+  seoDescription: 'My experience at Georgia Tech so far, including the classes I took and how I found my way from computer science to electrical engineering.',
   date: '2026-11-11',
   slug: 'my-story-at-tech',
   type: 'blog',

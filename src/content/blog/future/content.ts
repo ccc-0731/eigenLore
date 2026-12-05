@@ -3,6 +3,7 @@ import type { ContentItem } from '@/content/types'
 export default {
   title: 'List of my dreams for the future',
   description: '',
+  seoDescription: 'My list of things I want to try, from filmmaking and professional disc golf to teaching and making engineering videos.',
   date: '2026-10-28',
   slug: 'future',
   type: 'blog',

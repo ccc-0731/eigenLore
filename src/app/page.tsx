@@ -5,6 +5,9 @@ import ContentCard from '@/components/content/ContentCard'
 import About from '@/components/home/About'
 import { getTopItems } from '@/content'
 import Link from 'next/link'
+import { staticPageMetadata } from '@/lib/seo'
+
+export const metadata = staticPageMetadata('/')
 
 export default function Home() {
   const topBlogPosts = getTopItems('blog', 3)

@@ -5,6 +5,8 @@ interface EntryMetadata {
   slug: string
   title: string
   description: string
+  seoTitle?: string
+  seoDescription?: string
   date: string
   tags?: string[]
   image?: string

@@ -3,6 +3,9 @@ import Footer from '@/components/site/Footer'
 import ContentCard from '@/components/content/ContentCard'
 import { getContentByType } from '@/content'
 import RandomStoryBackground from './RandomStoryBackground'
+import { staticPageMetadata } from '@/lib/seo'
+
+export const metadata = staticPageMetadata('/stories/')
 
 export default function Stories() {
   const stories = getContentByType('story')

@@ -36,3 +36,13 @@ A custom component can render Markdown with `MarkdownRenderer` and mix it with J
 For page-specific styling or CSS animations, put a `styles.module.css` alongside your component and import it there. For a widget with click handlers, React state, or browser APIs, add `'use client'` at the top of the widget's own file and import it in `Body.tsx` or `Page.tsx`.
 
 For a standalone page outside the three collections, add `src/app/<slug>/page.tsx` and link to it from an entry or the navigation.
+
+## Google Search
+
+Edit the homepage's `title` and `description` under `'/'` in [seo.ts](src/lib/seo.ts). The same file holds the copy for About, Blog, Projects, and Stories. For a single entry, add `seoTitle` or `seoDescription` in its `content.ts` if you want separate search copy. Otherwise, search metadata uses the entry's existing title and description. Google may show a different title or choose an excerpt from the page that matches the search. [Title links](https://developers.google.com/search/docs/appearance/title-link) · [Snippets](https://developers.google.com/search/docs/appearance/snippet)
+
+The sitemap is generated on each build from the five main pages and listed entries. An entry with `unlisted: true` is reachable by direct link and gets a `noindex` tag.
+
+1. Deploy the changes to GitHub Pages. The repository's existing workflow deploys pushes to `main`.
+2. In [Google Search Console](https://search.google.com/search-console/), add the URL-prefix property `https://ccc-0731.github.io/eigenLore/`. Choose **HTML file** verification, keep Google's filename as-is, and put the file in `public/`. Deploy that file, then click **Verify** in Search Console. [Ownership verification](https://support.google.com/webmasters/answer/9008080)
+3. In **Sitemaps**, submit `sitemap.xml` for the property. Then use **URL Inspection** on the homepage and click **Request indexing**. You can do the same after a significant update to a page. [Sitemaps report](https://support.google.com/webmasters/answer/7451001) · [URL Inspection](https://support.google.com/webmasters/answer/9012289)

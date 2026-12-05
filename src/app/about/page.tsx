@@ -4,6 +4,9 @@ import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import { Download, ExternalLink } from 'lucide-react'
 import AboutCopy from '@/components/about/AboutCopy'
+import { staticPageMetadata } from '@/lib/seo'
+
+export const metadata = staticPageMetadata('/about/')
 
 export default function AboutPage() {
   return (

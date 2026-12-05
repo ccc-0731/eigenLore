@@ -2,6 +2,9 @@ import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import ContentCard from '@/components/content/ContentCard'
 import { getContentByType } from '@/content'
+import { staticPageMetadata } from '@/lib/seo'
+
+export const metadata = staticPageMetadata('/blog/')
 
 export default function Blog() {
   const blogPosts = getContentByType('blog')
