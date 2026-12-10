@@ -11,5 +11,5 @@ export default {
   backgroundImage: '/story_background.JPG',
   content: `## Story
 
-A story I began in ninth grade and kept returning to through 2025. Read it below.`
+A story I began in ninth grade and kept returning to through 2025.`
 } satisfies ContentItem
